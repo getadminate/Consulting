@@ -1,0 +1,243 @@
+---
+layout: layouts/base.njk
+permalink: /
+seoKey: home
+nav: home
+---
+{%- from "partials/macros.njk" import ctaBand -%}
+{%- set whyIcons = [
+  '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0A2342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10l5 3v-3l5 3V6l4 2v13"/><path d="M9 17h2M14 17h2"/></svg>',
+  '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0A2342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v3h11V9M12 12v3"/></svg>',
+  '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0A2342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8l-4 3v-3H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg>'
+] -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "{{ site.url }}/#website",
+  "name": {{ site.name | dump | safe }},
+  "url": "{{ site.url }}/",
+  "description": {{ seo.home.description | dump | safe }},
+  "publisher": { "@id": "{{ site.url }}/#org" },
+  "inLanguage": "en"
+}
+</script>
+
+<section class="navy hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title" class="t-hero">{{ home.hero.title }}</h1>
+    <p class="hero-lead">{{ home.hero.lead }}</p>
+
+    <div class="console" data-stages>
+      <h2 class="console-title">{{ home.stages_heading }}</h2>
+      <div class="stage-tabs" role="tablist" aria-label="Pursuit stages">
+        {%- for s in home.stages %}
+        <button class="stage-tab" type="button" role="tab" id="stage-tab-{{ loop.index }}" aria-controls="stage-panel-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}"><span class="n">{{ loop.index }}</span><span class="name">{{ s.name }}</span></button>
+        {%- endfor %}
+      </div>
+      {%- for s in home.stages %}
+      <div class="stage-panel" role="tabpanel" id="stage-panel-{{ loop.index }}" aria-labelledby="stage-tab-{{ loop.index }}"{{ ' hidden' if not loop.first }}>
+        <div class="stage-copy">
+          <h3>{{ s.head }}</h3>
+          <p>{{ s.body }}</p>
+          <a class="arrow-link" href="/services/">{{ s.service }} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="stage-card">
+          <div class="stage-card-head"><strong>{{ s.card }}</strong><span class="pill">{{ s.chip }}</span></div>
+          <ul class="stage-rows">
+            {%- for r in s.rows %}
+            {%- if r.bar and r.bar > 0 %}
+            <li class="stage-row"><span class="label">{{ r.label }}</span><span class="bar" aria-hidden="true"><span style="width: {{ r.bar if r.bar <= 100 else 100 }}%"></span></span><span class="value">{{ r.value }}</span></li>
+            {%- else %}
+            <li class="stage-row is-tick"><span class="label">{{ r.label }}</span><span class="value">{{ r.value }}</span></li>
+            {%- endif %}
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section aria-label="Track record">
+  <div class="wrap section-md" style="padding-bottom: clamp(40px, 5vw, 64px)">
+    <div class="stats" data-stats>
+      {%- for n in home.numbers %}
+      <div class="stat">
+        <p class="stat-num"><span class="sr-only">{{ n.value }}{{ n.suffix }}</span><span class="count" aria-hidden="true"><span class="ghost">{{ n.value }}</span><span data-count="{{ n.value }}">{{ n.value }}</span></span><span class="plus" aria-hidden="true">{{ n.suffix }}</span></p>
+        <p class="stat-label">{{ n.label }}</p>
+        <p class="stat-detail">{{ n.detail }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- if logos.show and logos.items and logos.items.length %}
+<section class="logos bordered" aria-labelledby="logos-title">
+  <div class="wrap"><h2 id="logos-title">{{ logos.heading }}</h2></div>
+  <div class="marquee">
+    <ul class="marquee-track">
+      {%- for copy in [false, true] %}
+      {%- for l in logos.items %}
+      <li class="logo-item"{{ ' aria-hidden="true"' | safe if copy }}>
+        {%- if l.image %}
+        <img src="{{ l.image }}" alt="{{ '' if copy else l.name }}" height="40" loading="lazy">
+        {%- else %}
+        <span class="logo-shape shape-{{ ((loop.index0 % 8) + 1) }}" aria-hidden="true"></span><span class="logo-name">{{ l.name }}</span>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+<section aria-labelledby="problem-title">
+  <div class="wrap section">
+    <div class="split">
+      <h2 id="problem-title" class="t-h2">{{ home.problem.title }}</h2>
+      <div>
+        <p class="lead-ink mb-16">{{ home.problem.lead }}</p>
+        <p>{{ home.problem.body }}</p>
+      </div>
+    </div>
+    <div class="bridge">
+      {%- for b in home.bridge %}
+      {%- if not loop.first %}<div class="bridge-link" aria-hidden="true"><span></span></div>{% endif %}
+      <div class="bridge-box{{ ' is-us' if loop.index == 2 }}">
+        <p class="who">{{ b.label }}</p>
+        <p class="what">{{ b.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="soft" aria-labelledby="who-title">
+  <div class="wrap section">
+    <h2 id="who-title" class="t-h2 mb-36">{{ home.audiences_title }}</h2>
+    <div class="rows">
+      {%- for a in home.audiences %}
+      <div class="row-item"><h3>{{ a.title }}</h3><p>{{ a.text }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="services-title">
+  <div class="wrap section">
+    <div class="head-row" style="margin-bottom: 40px">
+      <h2 id="services-title" class="t-h2" style="max-width: 760px">{{ home.services_title }}</h2>
+      <a class="arrow-link" href="/services/">All services in detail</a>
+    </div>
+    <div class="svc" data-tabs>
+      <div class="svc-tabs" role="tablist" aria-label="Consulting services" aria-orientation="vertical">
+        {%- for s in services.items %}
+        <button class="svc-tab" type="button" role="tab" id="svc-tab-{{ s.id }}" aria-controls="svc-panel-{{ s.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}"><span>{{ s.name }}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        {%- endfor %}
+      </div>
+      {%- for s in services.items %}
+      <div class="svc-panel" role="tabpanel" id="svc-panel-{{ s.id }}" aria-labelledby="svc-tab-{{ s.id }}"{{ ' hidden' if not loop.first }}>
+        <h3>{{ s.name }}</h3>
+        <p class="lead-ink">{{ s.short }}</p>
+        <ul class="ticks">
+          {%- for g in s.get %}<li>{{ g }}</li>{% endfor %}
+        </ul>
+        <div class="facts">
+          <p><strong>For</strong>{{ s.for }}</p>
+          <p><strong>Format</strong>{{ s.format }}</p>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="navy" aria-labelledby="why-title">
+  <div class="wrap section">
+    <div class="head-row" style="margin-bottom: 48px">
+      <h2 id="why-title" class="t-h2">{{ home.why.title }}</h2>
+      <p>{{ home.why.intro }}</p>
+    </div>
+    <div class="why-cards">
+      {%- for c in home.why.cards %}
+      <div class="why-card">
+        <span class="why-icon">{{ whyIcons[loop.index0 % 3] | safe }}</span>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.text }}</p>
+        {%- if c.tags and c.tags.length %}
+        <ul class="why-tags">{% for t in c.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="soft" aria-labelledby="acc-title">
+  <div class="wrap section">
+    <h2 id="acc-title" class="t-h2 mb-14" style="max-width: 760px">{{ home.accelerators.title }}</h2>
+    <p class="mb-40" style="max-width: 640px; font-size: 19px">{{ home.accelerators.intro }}</p>
+    <div class="acc">
+      {%- for a in home.accelerators.items %}
+      <div class="acc-item">
+        {%- if loop.index == 1 %}
+        <div class="acc-visual" aria-hidden="true">
+          <span class="acc-box">Your rate card</span><span class="acc-op">+</span>
+          <span class="acc-box">Solution modules in scope</span><span class="acc-op">=</span>
+          <span class="acc-box is-result">Effort and commercials</span>
+        </div>
+        {%- elif loop.index == 2 %}
+        <div class="acc-visual" aria-hidden="true">
+          <div class="matrix">
+            <span></span><span class="c">RGM</span><span class="c">SCM</span><span class="c">RTM</span><span class="c">Omni</span>
+            {%- for row in ["BI tools", "Diagnostics and RCA", "Predictive simulators", "GenAI and agentic"] %}
+            {%- set ri = loop.index %}
+            <span>{{ row }}</span>{% for col in [1, 2, 3, 4] %}<span class="cell{{ ' on' if col == ri }}"></span>{% endfor %}
+            {%- endfor %}
+          </div>
+        </div>
+        {%- elif loop.index == 3 %}
+        <div class="acc-visual qs" aria-hidden="true">
+          <span class="q">How are forecasts made today, and who signs them off?</span>
+          <span class="q">Where does the data live, and who owns it?</span>
+          <span class="q open">What would success look like in six months?</span>
+        </div>
+        {%- endif %}
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="models-title">
+  <div class="wrap section">
+    <h2 id="models-title" class="t-h2 mb-40">{{ home.engagement.title }}</h2>
+    <div class="models">
+      {%- for m in home.engagement.models %}
+      <div class="model"><h3>{{ m.title }}</h3><p>{{ m.text }}</p></div>
+      {%- endfor %}
+    </div>
+    {%- if home.engagement.note %}<p class="note">{{ home.engagement.note }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="soft" aria-labelledby="founder-title">
+  <div class="wrap section-md founder">
+    <div class="founder-photo">
+      {%- if about.founder.photo %}<img src="{{ about.founder.photo }}" alt="{{ about.founder.name }}" width="168" height="168" loading="lazy">{% else %}<span aria-hidden="true">{{ about.founder.initials }}</span>{% endif %}
+    </div>
+    <div class="founder-text">
+      <h2 id="founder-title" class="t-h2-sm">{{ home.founder.title }}</h2>
+      <p>{{ home.founder.text }}</p>
+      <a class="arrow-link" href="/about/">{{ home.founder.link_label }}</a>
+    </div>
+  </div>
+</section>
+
+{{ ctaBand(home.cta.title, home.cta.text, links) }}

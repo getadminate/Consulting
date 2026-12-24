@@ -1,0 +1,53 @@
+---
+layout: layouts/base.njk
+nav: insights
+ogType: article
+---
+{%- from "partials/macros.njk" import ctaBand -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "{{ site.url }}{{ page.url }}#post",
+      "headline": {{ title | dump | safe }},
+      "description": {{ (description or summary) | dump | safe }},
+      "url": "{{ site.url }}{{ page.url }}",
+      "image": "{{ site.url }}{{ site.og_image }}",
+      {%- if published_on %}
+      "datePublished": "{{ published_on | isoDate }}",
+      {%- endif %}
+      "author": { "@id": "{{ site.url }}/about/#founder" },
+      "publisher": { "@id": "{{ site.url }}/#org" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Blogs", "item": "{{ site.url }}/insights/blogs/" },
+        { "@type": "ListItem", "position": 3, "name": {{ title | dump | safe }}, "item": "{{ site.url }}{{ page.url }}" }
+      ]
+    }
+  ]
+}
+</script>
+
+<section class="navy">
+  <div class="wrap" style="padding-top: clamp(32px, 4vw, 48px); padding-bottom: clamp(48px, 6vw, 72px)">
+    <a class="back" href="/insights/blogs/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All blogs</a>
+    <p class="case-kicker" style="margin-top: 24px">{{ topic }}</p>
+    <h1 class="t-h1" style="font-size: clamp(36px, 4.6vw, 60px); max-width: 900px">{{ title }}</h1>
+    <p class="t-lead" style="margin-top: 18px; max-width: 720px">{{ summary }}</p>
+    {%- if published_on %}<p style="margin-top: 18px; font-size: 15px; font-weight: 700">{{ about.founder.name }} · {{ published_on | niceDate }}</p>{% endif %}
+  </div>
+</section>
+
+<section>
+  <div class="wrap section-md">
+    <div class="prose">{{ content | safe }}</div>
+  </div>
+</section>
+
+{{ ctaBand(home.cta.title, home.cta.text, links) }}

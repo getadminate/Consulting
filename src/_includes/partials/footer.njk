@@ -1,0 +1,43 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div>
+        <a class="brand" href="/">{% set markBg = "#12305A" %}{% include "partials/logo-mark.njk" %}<span>{{ site.name }}</span></a>
+        <p class="footer-line">{{ site.tagline }}</p>
+      </div>
+      <div>
+        <p class="footer-title">Services</p>
+        <ul class="footer-list">
+          {%- for s in services.items %}
+          <li><a href="/services/#{{ s.id }}">{{ s.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Company</p>
+        <ul class="footer-list">
+          <li><a href="/about/">About</a></li>
+          <li><a href="/insights/blogs/">Blogs</a></li>
+          <li><a href="/insights/key-pursuits/">Key pursuits</a></li>
+          <li><a href="/insights/client-stories/">Client stories</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Get in touch</p>
+        <ul class="footer-list">
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li>{{ site.location }}</li>
+          {%- if site.linkedin_company %}
+          <li><a href="{{ site.linkedin_company }}" rel="noopener" target="_blank">LinkedIn</a></li>
+          {%- endif %}
+          <li><a class="accent" href="{{ links.cta }}"{{ ' target="_blank" rel="noopener"' | safe if links.ctaExternal }}>Book a discovery call</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ year }} {{ site.name }}</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </div>
+  </div>
+</footer>

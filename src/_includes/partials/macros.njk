@@ -1,0 +1,21 @@
+{% macro ctaBand(title, text, links) %}
+<section class="cta-band">
+  <div class="wrap">
+    <div class="text">
+      <h2 class="t-h2">{{ title }}</h2>
+      <p>{{ text }}</p>
+    </div>
+    <a class="btn btn-navy" href="{{ links.cta }}"{{ ' target="_blank" rel="noopener"' | safe if links.ctaExternal }}>Book a discovery call</a>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro pursuitMini(p) %}
+<a class="mini" href="{{ p.url }}">
+  <div class="thumb{{ ' thumb-empty' if not p.data.thumbnail }}">{% if p.data.thumbnail %}<img src="{{ p.data.thumbnail }}" alt="" width="480" height="300" loading="lazy">{% else %}<span aria-hidden="true">{{ p.data.title | first }}</span>{% endif %}</div>
+  <div>
+    <p class="kicker">{{ p.data.industry }}</p>
+    <h3>{{ p.data.title }}</h3>
+  </div>
+</a>
+{% endmacro %}

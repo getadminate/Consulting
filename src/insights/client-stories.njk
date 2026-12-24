@@ -1,0 +1,74 @@
+---
+layout: layouts/base.njk
+permalink: /insights/client-stories/
+seoKey: stories
+nav: insights
+---
+{%- from "partials/macros.njk" import ctaBand -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "{{ site.url }}/insights/client-stories/",
+      "url": "{{ site.url }}/insights/client-stories/",
+      "name": {{ seo.stories.title | dump | safe }},
+      "description": {{ seo.stories.description | dump | safe }},
+      "isPartOf": { "@id": "{{ site.url }}/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Client stories", "item": "{{ site.url }}/insights/client-stories/" }
+      ]
+    }
+  ]
+}
+</script>
+
+<section class="navy">
+  <div class="wrap page-head">
+    <h1 class="t-h1">Client stories</h1>
+    <p class="t-lead">Our founder's journey with IT services and SaaS firms: where each team was when we met, what we did together and what changed.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(64px, 8vw, 104px)">
+    {%- if collections.stories.length %}
+    {%- for s in collections.stories %}
+    <article class="story" aria-labelledby="story-{{ loop.index }}">
+      <div>
+        <p class="kicker">{{ s.data.firm_type }}</p>
+        <h2 id="story-{{ loop.index }}">{{ s.data.title }}</h2>
+        {%- if s.data.years %}<p class="muted" style="font-size: 15px">{{ s.data.years }}</p>{% endif %}
+        {%- if s.data.logo %}<img class="story-logo" src="{{ s.data.logo }}" alt="" height="40" loading="lazy">{% endif %}
+      </div>
+      <div>
+        <dl class="story-cols">
+          <div><dt>Where they were</dt><dd>{{ s.data.situation }}</dd></div>
+          <div><dt>What we did</dt><dd>{{ s.data.what_we_did }}</dd></div>
+          <div><dt>What changed</dt><dd>{{ s.data.what_changed }}</dd></div>
+        </dl>
+        {%- if s.data.quote %}
+        <blockquote>
+          <p>“{{ s.data.quote }}”</p>
+          {%- if s.data.quote_by %}<footer>{{ s.data.quote_by }}</footer>{% endif %}
+        </blockquote>
+        {%- endif %}
+        {%- if s.content | trim %}<div class="prose" style="margin-top: 24px">{{ s.content | safe }}</div>{% endif %}
+      </div>
+    </article>
+    {%- endfor %}
+    {%- else %}
+    <div class="empty">
+      <h2>Stories are on the way</h2>
+      <p>We're writing up our work with IT services and SaaS firms. In the meantime, see our <a href="/insights/key-pursuits/">key pursuits</a>.</p>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+{{ ctaBand("Want a story like these?", home.cta.text, links) }}

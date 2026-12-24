@@ -1,0 +1,92 @@
+---
+layout: layouts/base.njk
+nav: insights
+ogType: article
+---
+{%- from "partials/macros.njk" import ctaBand, pursuitMini -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "{{ site.url }}{{ page.url }}#article",
+      "headline": {{ title | dump | safe }},
+      "description": {{ (description or summary) | dump | safe }},
+      "url": "{{ site.url }}{{ page.url }}",
+      "image": "{{ site.url }}{{ site.og_image }}",
+      "author": { "@id": "{{ site.url }}/about/#founder" },
+      "publisher": { "@id": "{{ site.url }}/#org" },
+      "about": {{ industry | dump | safe }},
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Key pursuits", "item": "{{ site.url }}/insights/key-pursuits/" },
+        { "@type": "ListItem", "position": 3, "name": {{ title | dump | safe }}, "item": "{{ site.url }}{{ page.url }}" }
+      ]
+    }
+  ]
+}
+</script>
+
+<section class="navy">
+  <div class="wrap" style="padding-top: clamp(32px, 4vw, 48px); padding-bottom: clamp(48px, 6vw, 72px)">
+    <a class="back" href="/insights/key-pursuits/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All key pursuits</a>
+    <div class="case-head">
+      <div>
+        <p class="case-kicker">{{ industry }}</p>
+        <h1>{{ title }}</h1>
+        {%- if metric %}
+        <div class="metric">
+          <p class="big">{{ metric }}</p>
+          <p class="cap">{{ metric_caption }}</p>
+        </div>
+        {%- endif %}
+      </div>
+      {%- if thumbnail %}
+      <div class="case-art"><img src="{{ thumbnail }}" alt="{{ thumbnail_alt }}" width="480" height="300"></div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="padding-top: clamp(48px, 6vw, 80px)">
+    <dl class="case-facts">
+      <div><dt>Client</dt><dd>{{ client }}</dd></div>
+      <div><dt>Challenge</dt><dd>{{ challenge }}</dd></div>
+      <div><dt>Role</dt><dd>{{ role }}</dd></div>
+    </dl>
+  </div>
+  <div class="wrap case-body" style="padding-bottom: clamp(64px, 8vw, 96px)">
+    <div class="sol">
+      <h2>Solution</h2>
+      {%- if solution_intro %}<p>{{ solution_intro }}</p>{% endif %}
+      {%- if solution and solution.length %}
+      <ul class="ticks">{% for s in solution %}<li>{{ s }}</li>{% endfor %}</ul>
+      {%- endif %}
+      {%- if content | trim %}<div class="prose case-extra">{{ content | safe }}</div>{% endif %}
+    </div>
+    <div class="outcome">
+      <h2>Outcome</h2>
+      <p>{{ outcome }}</p>
+    </div>
+  </div>
+</section>
+
+{%- set others = collections.pursuits | without(page.url) %}
+{%- if others.length %}
+<section class="soft" aria-labelledby="more-title">
+  <div class="wrap section-md">
+    <h2 id="more-title" class="t-h2-sm" style="margin-bottom: 32px">More key pursuits</h2>
+    <div class="more">
+      {%- for p in others | take(4) %}{{ pursuitMini(p) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{{ ctaBand("Have a pursuit like this coming up?", home.cta.text, links) }}

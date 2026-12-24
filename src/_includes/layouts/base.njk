@@ -1,0 +1,82 @@
+{%- set pageSeo = seo[seoKey] if seoKey and seo[seoKey] else {} -%}
+{%- set title = metaTitle or pageSeo.title or site.name -%}
+{%- set description = metaDescription or pageSeo.description or site.tagline -%}
+{%- set keywords = metaKeywords or pageSeo.keywords -%}
+{%- set canonical = (site.url + page.url) if page.url else site.url -%}
+{%- set shareImage = (ogImage or site.og_image) | absUrl(site.url) -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{%- if keywords %}
+<meta name="keywords" content="{{ keywords }}">
+{%- endif %}
+<meta name="robots" content="{{ 'noindex, follow' if noindex else 'index, follow, max-image-preview:large' }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ shareImage }}">
+<meta property="og:image:alt" content="{{ site.name }}: {{ site.tagline }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="{{ shareImage }}">
+{%- if site.google_site_verification %}
+<meta name="google-site-verification" content="{{ site.google_site_verification }}">
+{%- endif %}
+<meta name="theme-color" content="#0A2342">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v={{ builtOn }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "{{ site.url }}/#org",
+  "name": {{ site.name | dump | safe }},
+  "url": "{{ site.url }}/",
+  "logo": "{{ site.url }}/assets/logo.png",
+  "image": "{{ site.url }}/assets/og-image.png",
+  "description": {{ site.tagline | dump | safe }},
+  "email": {{ site.email | dump | safe }},
+  "address": { "@type": "PostalAddress", "addressLocality": "Gurugram", "addressRegion": "Haryana", "addressCountry": "IN" },
+  "areaServed": "Worldwide",
+  "founder": { "@type": "Person", "@id": "{{ site.url }}/about/#founder", "name": {{ about.founder.name | dump | safe }} },
+  "knowsAbout": ["Solutions consulting", "Presales", "Bid management", "RFP response", "Solution architecture", "Effort estimation", "Account management", "AI and analytics solutions"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Consulting services",
+    "itemListElement": [
+      {%- for s in services.items %}
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ s.name | dump | safe }}, "description": {{ s.short | dump | safe }}, "url": "{{ site.url }}/services/#{{ s.id }}" } }{{ "," if not loop.last }}
+      {%- endfor %}
+    ]
+  }
+  {%- if site.linkedin_company %},
+  "sameAs": [{{ site.linkedin_company | dump | safe }}]
+  {%- endif %}
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% include "partials/header.njk" %}
+<main id="main">
+{{ content | safe }}
+</main>
+{% include "partials/footer.njk" %}
+<script src="/assets/js/site.js?v={{ builtOn }}" defer></script>
+</body>
+</html>

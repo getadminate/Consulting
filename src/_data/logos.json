@@ -1,0 +1,14 @@
+{
+  "show": true,
+  "heading": "IT services and SaaS firms we've partnered with",
+  "items": [
+    { "name": "Client A", "image": "" },
+    { "name": "Client B", "image": "" },
+    { "name": "Client C", "image": "" },
+    { "name": "Client D", "image": "" },
+    { "name": "Client E", "image": "" },
+    { "name": "Client F", "image": "" },
+    { "name": "Client G", "image": "" },
+    { "name": "Client H", "image": "" }
+  ]
+}

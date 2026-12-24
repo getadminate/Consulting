@@ -1,0 +1,47 @@
+{
+  "home": {
+    "title": "Adminate | Solutions consulting for IT services and SaaS",
+    "description": "Solutions consulting, bid management and account growth for IT services and SaaS firms winning enterprise deals.",
+    "keywords": "solutions consulting, presales consulting, bid management, RFP response, solution architecture, solution engineering, account management, IT services, SaaS, enterprise sales, techno-functional consulting"
+  },
+  "services": {
+    "title": "Consulting services | Adminate",
+    "description": "Presales and bid management, solution engineering, IP and offering development, and account management for IT services and SaaS firms.",
+    "keywords": "presales and bid management, RFP response, RFI response, solution engineering, solution architecture, effort estimation, IP development, solution accelerators, account management, account expansion, customer success"
+  },
+  "about": {
+    "title": "About Adminate | Solutions consulting practice",
+    "description": "Adminate is a founder-led solutions consulting practice for IT services and SaaS firms.",
+    "keywords": "Adminate, Abhas Gupta, solutions consulting practice, techno-functional consultant, presales consultant, Gurugram"
+  },
+  "blogs": {
+    "title": "Blogs on solutions consulting | Adminate",
+    "description": "Perspectives on solutions consulting, bid strategy and analytics across industries.",
+    "keywords": "solutions consulting blog, bid strategy, bid no-bid, RFP strategy, effort estimation, analytics consulting, demand forecasting"
+  },
+  "pursuits": {
+    "title": "Key pursuits | Adminate",
+    "description": "Anonymised enterprise pursuits: a retail execution digital twin, ML demand forecasting, and multi-use-case analytics for a café chain.",
+    "keywords": "case studies, retail execution, perfect store, digital twin, next best action, demand forecasting, menu engineering, shopper analytics, analytics consulting"
+  },
+  "stories": {
+    "title": "Client stories | Adminate",
+    "description": "How IT services and SaaS firms have worked with Adminate, from first pursuit to long-term partnership.",
+    "keywords": "client stories, IT services, SaaS, presales partner, bid management partner, solutions consulting"
+  },
+  "contact": {
+    "title": "Book a discovery call | Adminate",
+    "description": "Tell us about your next pursuit. Book a 30-minute discovery call or send us a message.",
+    "keywords": "book a discovery call, contact Adminate, solutions consulting, bid support, Gurugram"
+  },
+  "privacy": {
+    "title": "Privacy policy | Adminate",
+    "description": "How Adminate collects, uses and protects your personal data.",
+    "keywords": "Adminate privacy policy, personal data, data protection"
+  },
+  "notfound": {
+    "title": "Page not found | Adminate",
+    "description": "The page you were looking for isn't here.",
+    "keywords": ""
+  }
+}

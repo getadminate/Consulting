@@ -1,0 +1,28 @@
+{
+  "title": "About Adminate",
+  "lead": "A solutions consulting practice for IT services and SaaS firms. We bring the industry and techno-functional expertise complex enterprise buyers expect, and work as part of your team to win and grow accounts.",
+  "statement": "Sales teams open doors, but complex buyers want people who understand their business and can turn it into a solution, a plan and a price. Subject-matter experts are rarely free when the RFP lands. We fill that gap, one pursuit at a time.",
+  "founder": {
+    "name": "Abhas Gupta",
+    "role": "Founder & Principal Consultant",
+    "photo": "",
+    "initials": "AG",
+    "bio": [
+      "Abhas has spent 7+ years in solutions consulting, bid management and client engagement across AI, analytics and digital transformation, working with global IT services and analytics firms. He has supported 100+ enterprise pursuits ($1M–15M TCV) and worked with C-suite and business leaders at 50+ tier-1 enterprises across CPG, retail, QSR, manufacturing and automotive.",
+      "He takes pursuits from discovery workshops through architecture, estimates and orals to account expansion. He has presented at Microsoft Ignite Middle East and holds a B.E. in Mechanical Engineering."
+    ],
+    "depth_title": "Where his work goes deepest",
+    "depth": ["Revenue growth management", "Trade promotion optimisation", "Demand and supply planning", "Route-to-market", "Omnichannel retail execution"]
+  },
+  "network": {
+    "title": "Our network",
+    "text": "Adminate draws on a network of 5+ industry and techno-functional experts, brought in as each pursuit needs. You get one point of contact, and the right specialist behind each part of the bid."
+  },
+  "principles_title": "The way we work",
+  "principles": [
+    { "title": "Confidential by default", "text": "We sign an NDA before any documents are shared." },
+    { "title": "One side per RFP", "text": "We never support two competing bidders on the same opportunity." },
+    { "title": "Your brand, your IP", "text": "We work under your name, and everything we build for you is yours." },
+    { "title": "Honest bid/no-bid", "text": "If a pursuit isn't winnable, we say so before you spend on it." }
+  ]
+}

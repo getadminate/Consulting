@@ -1,0 +1,17 @@
+{
+  "name": "adminate-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Adminate (getadminate.com), built with Eleventy and edited with Pages CMS.",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

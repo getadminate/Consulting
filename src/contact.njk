@@ -1,0 +1,91 @@
+---
+layout: layouts/base.njk
+permalink: /contact/
+seoKey: contact
+nav: contact
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "{{ site.url }}/contact/",
+      "url": "{{ site.url }}/contact/",
+      "name": {{ seo.contact.title | dump | safe }},
+      "about": { "@id": "{{ site.url }}/#org" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "{{ site.url }}/contact/" }
+      ]
+    }
+  ]
+}
+</script>
+
+<section class="navy">
+  <div class="wrap page-head">
+    <h1 class="t-h1" style="max-width: 900px">Let's talk about your next pursuit</h1>
+    <p class="t-lead" style="max-width: 640px">Tell us about the opportunity, the buyer and your timeline. We'll reply {{ site.reply_time }}.</p>
+    {%- if links.ctaExternal %}
+    <p style="margin-top: 28px"><a class="btn btn-orange" href="{{ links.cta }}" target="_blank" rel="noopener">Book a discovery call</a></p>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="soft" id="message">
+  <div class="wrap contact" style="padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(64px, 8vw, 112px)">
+    <div class="form-card">
+      <form data-contact-form data-endpoint="{{ site.form_endpoint }}" data-email="{{ site.email }}" action="{{ site.form_endpoint or ('mailto:' + site.email) }}" method="post" novalidate>
+        <h2>Send us a message</h2>
+        <div class="fields-2">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" required></div>
+          <div class="field"><label for="f-role">Role <span class="opt">(optional)</span></label><input id="f-role" name="role" autocomplete="organization-title"></div>
+        </div>
+        <div class="field">
+          <label for="f-help">What do you need help with?</label>
+          <select id="f-help" name="help" required>
+            <option value="">Choose one</option>
+            {%- for s in services.items %}<option>{{ s.name }}</option>{% endfor %}
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">Tell us about the opportunity <span class="opt">(optional)</span></label><textarea id="f-msg" name="message" rows="5"></textarea></div>
+        <div class="field field-date"><label for="f-date">RFP or decision deadline <span class="opt">(optional)</span></label><input id="f-date" name="deadline" type="date"></div>
+        <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <label class="consent" for="f-consent"><input id="f-consent" name="consent" type="checkbox" value="yes" required><span>I agree to Adminate using my details to respond to this enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</span></label>
+        <div class="form-actions">
+          <button class="btn btn-orange" type="submit">Send message</button>
+          <span>Please don't send RFP documents yet. We'll sign an NDA first.</span>
+        </div>
+        <p class="form-status" role="alert" hidden></p>
+      </form>
+      <div class="form-done" tabindex="-1" hidden>
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" fill="#FFF1EA"/><path d="M15 24.5l6 6L33 18" fill="none" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>Message sent</h2>
+        <p>Thanks, <span data-name></span>. We'll reply to <span data-email></span> {{ site.reply_time }}.</p>
+        <button class="btn btn-outline btn-sm" type="button" data-send-another>Send another message</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <h2>What happens next</h2>
+      <ol class="next-steps">
+        <li><span class="n">1</span><span><strong>We reply {{ site.reply_time }}</strong>With a few questions about the opportunity.</span></li>
+        <li><span class="n">2</span><span><strong>A 30-minute discovery call</strong>On the buyer, the timeline and what a win looks like.</span></li>
+        <li><span class="n">3</span><span><strong>Scope and NDA, then documents</strong>We agree scope and confidentiality before you share the RFP.</span></li>
+      </ol>
+      <dl class="details">
+        <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}" style="font-weight: 700">{{ site.email }}</a></dd></div>
+        <div><dt>Location</dt><dd>{{ site.location }}</dd></div>
+        <div><dt>Working hours</dt><dd>{{ site.working_hours }}</dd></div>
+        {%- if site.linkedin_company %}<div><dt>LinkedIn</dt><dd><a href="{{ site.linkedin_company }}" target="_blank" rel="noopener">Follow Adminate</a></dd></div>{% endif %}
+      </dl>
+    </div>
+  </div>
+</section>

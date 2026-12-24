@@ -1,0 +1,41 @@
+{%- set chevron -%}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>{%- endset -%}
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/">{% set markBg = "#0A2342" %}{% include "partials/logo-mark.njk" %}<span>{{ site.name }}</span></a>
+    <nav class="nav-desktop" aria-label="Main">
+      <div class="has-sub">
+        <button class="nav-link{{ ' is-active' if nav == 'services' }}" type="button" aria-expanded="false" aria-controls="menu-services" data-dropdown>Services {{ chevron | safe }}</button>
+        <div class="dropdown" id="menu-services" hidden>
+          {%- for s in services.items %}
+          <a href="/services/#{{ s.id }}"><strong>{{ s.name }}</strong><span>{{ s.menu }}</span></a>
+          {%- endfor %}
+        </div>
+      </div>
+      <a class="nav-link{{ ' is-active' if nav == 'about' }}" href="/about/"{{ ' aria-current="page"' | safe if nav == 'about' }}>About</a>
+      <div class="has-sub">
+        <button class="nav-link{{ ' is-active' if nav == 'insights' }}" type="button" aria-expanded="false" aria-controls="menu-insights" data-dropdown>Insights {{ chevron | safe }}</button>
+        <div class="dropdown dropdown-sm" id="menu-insights" hidden>
+          <a href="/insights/blogs/"><strong>Blogs</strong><span>Perspectives on bid strategy and analytics</span></a>
+          <a href="/insights/key-pursuits/"><strong>Key pursuits</strong><span>Enterprise pursuits from our founder's career</span></a>
+          <a href="/insights/client-stories/"><strong>Client stories</strong><span>Our journey with IT services and SaaS firms</span></a>
+        </div>
+      </div>
+      <a class="nav-link{{ ' is-active' if nav == 'contact' }}" href="/contact/"{{ ' aria-current="page"' | safe if nav == 'contact' }}>Contact</a>
+      <a class="btn btn-orange btn-sm" href="{{ links.cta }}"{{ ' target="_blank" rel="noopener"' | safe if links.ctaExternal }}>Book a discovery call</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+  </div>
+  <nav class="nav-mobile" id="mobile-nav" aria-label="Main" hidden>
+    <a href="/services/">Services</a>
+    {%- for s in services.items %}
+    <a class="sub" href="/services/#{{ s.id }}">{{ s.name }}</a>
+    {%- endfor %}
+    <a href="/about/">About</a>
+    <span class="label">Insights</span>
+    <a class="sub" href="/insights/blogs/">Blogs</a>
+    <a class="sub" href="/insights/key-pursuits/">Key pursuits</a>
+    <a class="sub" href="/insights/client-stories/">Client stories</a>
+    <a href="/contact/">Contact</a>
+    <a class="btn btn-orange" href="{{ links.cta }}"{{ ' target="_blank" rel="noopener"' | safe if links.ctaExternal }}>Book a discovery call</a>
+  </nav>
+</header>

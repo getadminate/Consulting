@@ -1,0 +1,163 @@
+{
+  "hero": {
+    "title": "Solutions consulting for IT services and SaaS firms",
+    "lead": "We join your pursuits as the subject-matter and techno-functional experts your enterprise buyers expect, from the first workshop to the next phase of the account."
+  },
+  "stages_heading": "Where we come in, stage by stage",
+  "stages": [
+    {
+      "name": "Qualify",
+      "head": "Qualify before you commit",
+      "body": "A bid/no-bid call on fit, competition and chance of winning, so your team spends its effort where it can win.",
+      "service": "Presales & bid management",
+      "card": "Bid/no-bid scorecard",
+      "chip": "Bid",
+      "rows": [
+        { "label": "Fit with your offering", "value": "Strong", "bar": 86 },
+        { "label": "Buyer access", "value": "Sponsor engaged", "bar": 72 },
+        { "label": "Competitive field", "value": "4 bidders", "bar": 48 },
+        { "label": "Chance of winning", "value": "Good", "bar": 70 }
+      ]
+    },
+    {
+      "name": "Discover",
+      "head": "Find out what the buyer really needs",
+      "body": "Workshops with the buyer's teams, run from our frameworks and questionnaires, that surface real requirements in the first session.",
+      "service": "Presales & bid management",
+      "card": "Discovery workshop",
+      "chip": "Day 1",
+      "rows": [
+        { "label": "Current process mapped", "value": "Done", "bar": 0 },
+        { "label": "Data sources and owners listed", "value": "Done", "bar": 0 },
+        { "label": "Pain points ranked by value", "value": "Done", "bar": 0 },
+        { "label": "Success measures agreed", "value": "In review", "bar": 0 }
+      ]
+    },
+    {
+      "name": "Design",
+      "head": "Design the solution end to end",
+      "body": "Requirements turned into functional and technical specifications, and an architecture the buyer's IT team can sign off.",
+      "service": "Solution engineering",
+      "card": "Solution architecture",
+      "chip": "v2",
+      "rows": [
+        { "label": "Data sources", "value": "ERP, CRM, POS", "bar": 0 },
+        { "label": "Data platform", "value": "Lakehouse, data quality", "bar": 0 },
+        { "label": "AI and models", "value": "Forecasting, GenAI copilot", "bar": 0 },
+        { "label": "Apps", "value": "Field app, dashboards", "bar": 0 }
+      ]
+    },
+    {
+      "name": "Estimate",
+      "head": "Estimate it module by module",
+      "body": "Effort and commercials from our costing framework, built on your own rate card, so the numbers hold up in negotiation.",
+      "service": "Solution engineering",
+      "card": "Effort estimate",
+      "chip": "17 weeks",
+      "rows": [
+        { "label": "Discovery", "value": "2 weeks", "bar": 33 },
+        { "label": "Data engineering", "value": "6 weeks", "bar": 100 },
+        { "label": "Models and AI", "value": "5 weeks", "bar": 83 },
+        { "label": "Apps and rollout", "value": "4 weeks", "bar": 67 }
+      ]
+    },
+    {
+      "name": "Present",
+      "head": "Win the room",
+      "body": "Win themes, pitch decks, demo storylines and orals preparation, with us in the room as part of your team if you want.",
+      "service": "Presales & bid management",
+      "card": "Orals plan",
+      "chip": "Ready",
+      "rows": [
+        { "label": "Win themes", "value": "3 agreed", "bar": 0 },
+        { "label": "Demo storyline", "value": "Rehearsed", "bar": 0 },
+        { "label": "Q&A owners", "value": "Assigned", "bar": 0 },
+        { "label": "Pricing story", "value": "Signed off", "bar": 0 }
+      ]
+    },
+    {
+      "name": "Grow",
+      "head": "Grow the account after the win",
+      "body": "A single point of contact between the client and your delivery team, adoption tracking, and the proposal for the next phase.",
+      "service": "Account management & expansion",
+      "card": "Account plan",
+      "chip": "QBR",
+      "rows": [
+        { "label": "Stakeholder map", "value": "Updated", "bar": 0 },
+        { "label": "Adoption", "value": "Tracked monthly", "bar": 0 },
+        { "label": "Value story", "value": "In the QBR deck", "bar": 0 },
+        { "label": "Next phase", "value": "Proposal drafted", "bar": 0 }
+      ]
+    }
+  ],
+  "numbers": [
+    { "value": 100, "suffix": "+", "label": "Enterprise pursuits supported", "detail": "Ranging from $1M to $15M in TCV" },
+    { "value": 10, "suffix": "+", "label": "IT services and SaaS firms partnered", "detail": "Alongside them in their growth journeys" },
+    { "value": 50, "suffix": "+", "label": "Tier-1 enterprises engaged", "detail": "At C-suite and business-leader level" }
+  ],
+  "problem": {
+    "title": "Your sales team opens doors. Complex buyers want more.",
+    "lead": "Enterprise buyers expect vendors who understand their challenges, pick up the nuances of complex business operations across the value chain, and translate requirements into technical specifications and solution architecture.",
+    "body": "Most sales teams don't have that fluency, and subject-matter experts are rarely free when the RFP lands. Adminate fills that gap, pursuit by pursuit."
+  },
+  "bridge": [
+    { "label": "Your sales team", "text": "Opens the door and owns the relationship" },
+    { "label": "Adminate", "text": "Turns the buyer's business problem into a solution, a plan and a price" },
+    { "label": "The enterprise buyer", "text": "Expects people who understand their operations" }
+  ],
+  "audiences_title": "Built for teams like yours",
+  "audiences": [
+    { "title": "IT services firms providing AI or analytics solutions", "text": "Industry use cases, solution assets and pitch material from day one." },
+    { "title": "SaaS vendors selling to enterprise buyers", "text": "Discovery, demos and business cases in the buyer's language." },
+    { "title": "Teams facing a big RFP without a solutions consultant on the bench", "text": "Solution, estimates and proposal ready to submit, alongside your team." },
+    { "title": "Account teams growing key accounts", "text": "Account plans and proposals that open the next phase." }
+  ],
+  "services_title": "Four consulting services. Win the account, then grow it.",
+  "why": {
+    "title": "Why teams bring us in",
+    "intro": "The three things enterprise buyers test for in every pursuit, brought together in one team.",
+    "cards": [
+      {
+        "title": "Industry expertise",
+        "text": "We know how your buyers run their business, from revenue growth management and supply chain to route-to-market and omnichannel.",
+        "tags": ["CPG", "FMCG", "Consumer durables", "Retail", "E-commerce", "QSR", "Hospitality", "Internet services", "Manufacturing"]
+      },
+      {
+        "title": "Techno-functional consulting",
+        "text": "We translate business requirements into technical specifications, then build the solution behind the bid: end-to-end architecture, effort and commercial estimates.",
+        "tags": ["Technical specifications", "End-to-end architecture", "Effort estimates", "Commercials"]
+      },
+      {
+        "title": "Client engagement",
+        "text": "We run discovery workshops, support pitches, proposals and demos, and stay on for customer success and account expansion.",
+        "tags": ["Discovery workshops", "Pitches and demos", "Customer success", "Account expansion"]
+      }
+    ]
+  },
+  "accelerators": {
+    "title": "Every pursuit starts from a tested baseline",
+    "intro": "Our own accelerators, tailored to your client, so your team starts from a working draft instead of a blank page.",
+    "items": [
+      { "title": "Costing engine", "text": "A module-based estimation framework. Plug in your resource rate card and get effort and commercials for any solution scope." },
+      { "title": "Solution and pitch library", "text": "Customisable pitches with business flows and technical architectures across BI, diagnostics and root-cause analysis, predictive simulators, and GenAI and agentic AI, for revenue growth management, supply chain, route-to-market and omnichannel." },
+      { "title": "Discovery toolkit", "text": "Workshop frameworks and questionnaires that get to real requirements in the first session." }
+    ]
+  },
+  "engagement": {
+    "title": "Two ways to work together",
+    "models": [
+      { "title": "Per pursuit", "text": "For a specific RFP or opportunity, with a success fee on wins." },
+      { "title": "Contract", "text": "Embedded with your team for ongoing bid and account work, billed hourly." }
+    ],
+    "note": "Commercials are shared after a discovery call, once we understand the scope."
+  },
+  "founder": {
+    "title": "Meet the founder",
+    "text": "Adminate is founded by Abhas Gupta, a solutions consultant with 7+ years across AI, analytics and digital transformation.",
+    "link_label": "About Adminate"
+  },
+  "cta": {
+    "title": "Have a pursuit coming up?",
+    "text": "Tell us about the opportunity. We'll reply within one business day with how we'd approach it."
+  }
+}

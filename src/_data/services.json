@@ -1,0 +1,90 @@
+{
+  "title": "Consulting services",
+  "intro": "Four ways we help IT services and SaaS teams win enterprise accounts and grow them, working under your brand as part of your team.",
+  "items": [
+    {
+      "id": "bid",
+      "name": "Presales & bid management",
+      "menu": "Bid/no-bid, RFP responses, win themes and orals",
+      "short": "Discovery workshops, bid/no-bid decisions, RFP/RFI responses, win themes, pitch decks, demos and orals.",
+      "for": "Teams responding to an RFP or RFI, or chasing a defined opportunity, without a solutions consultant on the bench.",
+      "format": "Per pursuit, from RFP release to submission and orals.",
+      "get": [
+        "Bid/no-bid assessment on fit, competition and chance of winning",
+        "Discovery workshops with the buyer, run with our toolkit",
+        "Win themes, transformation roadmap and use-case prioritisation for the client",
+        "RFP/RFI responses, compliance and proposal content",
+        "Pitch decks, demo storylines and orals preparation, with us in the room if you want"
+      ]
+    },
+    {
+      "id": "solution-engineering",
+      "name": "Solution engineering",
+      "menu": "Specifications, architecture and estimates",
+      "short": "Requirements turned into technical specifications, end-to-end architecture, and effort and commercial estimates.",
+      "for": "Teams that need the solution, architecture and numbers behind a proposal.",
+      "format": "Per pursuit, or ongoing under a contract.",
+      "get": [
+        "Requirements translated into functional and technical specifications",
+        "End-to-end solution and technical architecture",
+        "Module-based effort estimates and commercials built on your rate card",
+        "Delivery plan, team structure and assumptions",
+        "A solution review before submission"
+      ]
+    },
+    {
+      "id": "ip-development",
+      "name": "IP & offering development",
+      "menu": "Industry offerings you own and reuse",
+      "short": "Industry solutions, accelerators and offerings that you own and reuse.",
+      "for": "Firms building an industry practice, or turning one-off projects into repeatable offerings.",
+      "format": "A fixed-scope project, or ongoing under a contract.",
+      "get": [
+        "Deep research on market trends: the technologies, integrations and common business problems shaping your buyers' agendas",
+        "Offering definition: use cases, value propositions and target buyers",
+        "Reusable accelerators: reference architectures, business flows, demo storylines and pitch packs",
+        "Past successful engagements and deployed tools converted into reusable, customisable IP",
+        "Full ownership: everything we build for you is your IP"
+      ]
+    },
+    {
+      "id": "account-management",
+      "name": "Account management & expansion",
+      "menu": "Account plans, adoption and the next phase",
+      "short": "Account planning, customer success, and cross-sell and upsell proposals in existing accounts.",
+      "for": "Account teams with existing clients where growth has stalled or the next phase isn't defined.",
+      "format": "Ongoing under a contract.",
+      "get": [
+        "Account plans and stakeholder maps",
+        "A single point of contact between the client and your delivery team",
+        "Post-delivery support: adoption tracking, feedback loops and issue resolution, so solutions stay in use",
+        "Support for monthly and quarterly business reviews, with value stories",
+        "Cross-sell and upsell proposals for the next phase"
+      ]
+    }
+  ],
+  "steps_title": "How we work",
+  "steps": [
+    { "title": "Discovery call", "text": "30 minutes on the opportunity, the timeline and what a win looks like." },
+    { "title": "Scope and NDA", "text": "We agree scope, engagement model and confidentiality before any documents are shared." },
+    { "title": "Embedded with your team", "text": "We work under your brand, in your templates, tools and process." },
+    { "title": "Handover", "text": "Proposals, architectures, estimates and assets are yours to keep and reuse." }
+  ],
+  "models_title": "Engagement models",
+  "models": [
+    { "title": "Per pursuit", "text": "For a specific RFP or opportunity. A fee per pursuit, plus a success fee on wins." },
+    { "title": "Contract", "text": "Embedded bid and account support for a set period, billed hourly." }
+  ],
+  "models_note": "Commercials are shared after a discovery call, once we understand the scope.",
+  "faq_title": "Questions teams ask us",
+  "faq": [
+    { "q": "Do you work under our brand?", "a": "Yes. We work as part of your team, in your templates and tools, and your client sees your firm." },
+    { "q": "Can you join client meetings and orals?", "a": "Yes. We can run discovery workshops, walk the client through the solution and present at orals as a member of your team." },
+    { "q": "How quickly can you start?", "a": "Usually within a few days of agreeing scope and signing an NDA, depending on the RFP timeline." },
+    { "q": "Which time zones do you cover?", "a": "We're based in India and work with teams in other regions, with overlap hours agreed for each engagement." },
+    { "q": "How do you handle confidentiality?", "a": "We sign an NDA before any documents are shared, and we never support two competing bidders on the same opportunity." },
+    { "q": "Who owns the work?", "a": "You do. Proposals, architectures, estimates and any IP we build for you are yours to keep and reuse." },
+    { "q": "How do you charge?", "a": "Per pursuit, with a success fee on wins, or under a contract billed hourly. We share commercials after a discovery call, once we understand the scope." },
+    { "q": "Do you deliver the solution too?", "a": "Your delivery team builds it. We stay close to delivery as the link to the client, especially in account management engagements." }
+  ]
+}
